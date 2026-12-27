@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Искра — маркетплейс хендмейда</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" onclick="showPage('home'); return false;">
+        <img src="img/logo.svg" alt="Логотип Искра" class="logo-img">
+        <span>Искра</span>
+      </a>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-page="home" onclick="showPage('home'); return false;">Главная</a>
+        <a href="#catalog" class="nav-link" data-page="catalog" onclick="showPage('catalog'); return false;">Каталог</a>
+        <a href="#about" class="nav-link" data-page="about" onclick="showPage('about'); return false;">О нас</a>
+        <a href="#contacts" class="nav-link" data-page="contacts" onclick="showPage('contacts'); return false;">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="showPage('profile')" title="Избранное и кабинет">
+          Избранное <span class="badge" id="fav-count">0</span>
+        </button>
+        <button class="btn btn-primary" onclick="showPage('cart')">
+          Корзина <span class="badge badge-light" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Главная -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-tag">Маркетплейс ручной работы</span>
+          <h1>Вещи, сделанные с&nbsp;искрой</h1>
+          <p>Каждое изделие на площадке создано мастером вручную — с вниманием к деталям, душой и удовольствием от процесса.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-lg" onclick="showPage('catalog')">Перейти в каталог</button>
+            <button class="btn btn-outline btn-lg" onclick="showPage('about')">О проекте</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="img/ceramic_mug.svg" alt="Керамика ручной работы">
+        </div>
+      </div>
+
+      <h2 class="section-title">Популярные категории</h2>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="openCategory('Керамика')">
+          <h3>Керамика</h3>
+          <p>Кружки, вазы и посуда</p>
+        </div>
+        <div class="cat-card" onclick="openCategory('Декор')">
+          <h3>Декор и свечи</h3>
+          <p>Уют для дома</p>
+        </div>
+        <div class="cat-card" onclick="openCategory('Украшения')">
+          <h3>Украшения</h3>
+          <p>Кольца, серьги, подвески</p>
+        </div>
+        <div class="cat-card" onclick="openCategory('Текстиль')">
+          <h3>Текстиль</h3>
+          <p>Вязаные и льняные вещи</p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title" style="margin:0;">Популярные товары</h2>
+        <button class="link-btn" onclick="showPage('catalog')">Смотреть весь каталог →</button>
+      </div>
+      <div class="products-grid" id="home-products"></div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="page-catalog" class="page">
+      <h1 class="page-title">Каталог товаров</h1>
+      <div class="catalog-layout">
+        <aside class="filters-panel">
+          <h3>Фильтры</h3>
+          <div class="filter-group">
+            <label for="search-input">Поиск</label>
+            <input type="text" id="search-input" placeholder="Название или мастер..." oninput="applyFilters()">
+          </div>
+          <div class="filter-group">
+            <label for="category-filter">Категория</label>
+            <select id="category-filter" onchange="applyFilters()">
+              <option value="all">Все категории</option>
+              <option value="Керамика">Керамика</option>
+              <option value="Декор">Декор</option>
+              <option value="Украшения">Украшения</option>
+              <option value="Текстиль">Текстиль</option>
+              <option value="Кожа">Кожа</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="price-filter">Цена до (₽)</label>
+            <input type="number" id="price-filter" placeholder="Например, 3000" min="0" oninput="applyFilters()">
+          </div>
+          <div class="filter-group">
+            <label for="status-filter">Наличие</label>
+            <select id="status-filter" onchange="applyFilters()">
+              <option value="all">Любое</option>
+              <option value="В наличии">В наличии</option>
+              <option value="Под заказ">Под заказ</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sort-filter">Сортировка</label>
+            <select id="sort-filter" onchange="applyFilters()">
+              <option value="popular">По популярности</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+            </select>
+          </div>
+          <button class="btn btn-outline btn-block" onclick="resetFilters()">Сбросить фильтры</button>
+        </aside>
+        <div class="catalog-content">
+          <div class="products-grid" id="catalog-products"></div>
+          <p id="catalog-empty" class="empty-msg" style="display:none;">По выбранным фильтрам товары не найдены.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карточка товара -->
+    <section id="page-product" class="page">
+      <button class="link-btn back-btn" onclick="showPage('catalog')">← Назад в каталог</button>
+      <div id="product-detail" class="product-detail"></div>
+    </section>
+
+    <!-- Корзина -->
+    <section id="page-cart" class="page">
+      <h1 class="page-title">Корзина и оформление заказа</h1>
+      <div class="cart-layout">
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <h3>Итого</h3>
+          <div class="summary-row">
+            <span>Товаров:</span>
+            <span id="summary-qty">0 шт.</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Сумма:</span>
+            <span id="summary-total">0 ₽</span>
+          </div>
+          <form id="order-form" onsubmit="submitOrder(event)">
+            <div class="filter-group">
+              <label for="customer-name">Ваше имя</label>
+              <input type="text" id="customer-name" required placeholder="Иван Иванов">
+            </div>
+            <div class="filter-group">
+              <label for="customer-phone">Телефон или Telegram</label>
+              <input type="text" id="customer-phone" required placeholder="+7 (999) 000-00-00">
+            </div>
+            <div class="filter-group">
+              <label for="delivery-type">Способ доставки</label>
+              <select id="delivery-type">
+                <option value="Пункт выдачи">Пункт выдачи</option>
+                <option value="Курьер">Курьером до двери</option>
+                <option value="Почта">Почта России</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Оформить заказ</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Личный кабинет / Избранное -->
+    <section id="page-profile" class="page">
+      <h1 class="page-title">Личный кабинет</h1>
+      <div class="profile-block">
+        <h2>Избранные товары</h2>
+        <div class="products-grid" id="fav-products"></div>
+        <p id="fav-empty" class="empty-msg">Вы пока не добавили товары в избранное.</p>
+      </div>
+      <div class="profile-block">
+        <h2>История заказов</h2>
+        <div id="orders-list" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="page-about" class="page">
+      <h1 class="page-title">О маркетплейсе «Искра»</h1>
+      <div class="info-card">
+        <p><strong>«Искра»</strong> — это онлайн-площадка, объединяющая независимых мастеров и покупателей, которые ценят уникальные вещи ручной работы.</p>
+        <p>Название проекта основано на простой идее: каждый предмет здесь создаётся с душой и удовольствием, когда у автора «горит искра» в процессе работы. В отличие от массового производства, такие изделия хранят тепло рук мастера.</p>
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3>Прямой контакт</h3>
+            <p>Вы видите имя автора, материал и срок изготовления каждой вещи.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Удобный поиск</h3>
+            <p>Фильтрация по категориям, цене и наличию помогает быстро найти подарок.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Простое оформление</h3>
+            <p>Единая корзина и быстрая заявка на заказ без лишних шагов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="page-contacts" class="page">
+      <h1 class="page-title">Контакты</h1>
+      <div class="info-card">
+        <p><strong>Адрес:</strong> г. Астрахань, ул. Куликова</p>
+        <p><strong>Телефон:</strong> +7 (8512) 00-00-00</p>
+        <p><strong>Email:</strong> hello@iskra-market.ru</p>
+        <p><strong>Режим работы поддержки:</strong> ежедневно с 09:00 до 21:00</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Маркетплейс хендмейда «Искра»</div>
+      <div>Вещи, сделанные вручную с искрой</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

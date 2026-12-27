@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#E4D8CC"/>
+  <circle cx="300" cy="195" r="95" fill="#7A543E" fill-opacity="0.18"/>
+  <path d="M300 120 C306 168, 326 188, 374 195 C326 202, 306 222, 300 270 C294 222, 274 202, 226 195 C274 188, 294 168, 300 120 Z" fill="#7A543E"/>
+  <text x="300" y="365" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#2D2D2D" text-anchor="middle">Кожаный кошелёк</text>
+  <text x="300" y="398" font-family="Arial, sans-serif" font-size="16" fill="#666666" text-anchor="middle">Ручная работа • Искра</text>
+</svg>
